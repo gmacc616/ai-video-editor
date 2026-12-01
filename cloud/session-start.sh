@@ -124,7 +124,7 @@ VAULT=/home/user/yt-automation-vault
 if [ -d "$VAULT/.git" ]; then git -C "$VAULT" pull -q --ff-only || echo "vault git pull failed"
 else git clone -q --depth 1 https://github.com/gmacc616/yt-automation-vault.git "$VAULT" || echo "WARN: vault clone failed"; fi
 link_private "$VAULT" yt-automation-vault-private sfxv2 Claude/Sessions Claude/Prompts Claude/graphify-out Graphs \
-  graphify-out .claude/skills/gab .claude/skills/default-voice/voice
+  graphify-out .claude/skills/gab .claude/skills/default-voice/voice .claude/skills/reachmora-2d-longform
 # The vault's skills are the master copy: they win over this repo's older copies (cloud/skills/3d-short etc. still had
 # the Kokoro voice and none of the cloud render fixes when the 2026-11-16 session loaded them).
 for d in "$VAULT"/.claude/skills/*/; do
