@@ -30,6 +30,7 @@ Download with `py -m yt_dlp` (≤1080p) into `downloads/clip_<id>.mp4` (referenc
 `py tools/pipeline/study-reference.py downloads/clipref_<id>.mp4 jobs/clip_<id>/ref`
 - This gives `study.json`: length, cuts and cuts/s, shot lengths, first-cut time, loudness (LUFS and LRA), sound hits (likely SFX/impacts), words/s and the transcript.
 - It also gives `sheets/`: 4 frames/s with timestamps.
+- Then **watch it** with the `watch` skill (house defaults: `--engine local --out-dir jobs/clip_<id>/watch`, `--question` about hook, pacing, captions and effects). Its timestamped frames and transcript back up the measured numbers; a reference sent as a link only can be watched straight from the URL.
 
 **Read every sheet.** Then write `jobs/clip_<id>/style.md`, the style sheet, with measured values, not impressions:
 - **Structure:** hook type (cold open on payoff, question, teaser, narrator line), where the payoff lands, ending/loop, length.
@@ -142,6 +143,7 @@ Build every candidate that passed the standalone test and the rule set; there is
   - `blackdetect` / `freezedetect`;
   - re-transcribe the final and run `clean-check.py`;
   - read the frames: frame 1 mid-action, captions off faces, no forbidden content, and the campaign checks;
+  - **watch the render** with the `watch` skill (`--engine local`, `--timestamps` at the hook, each effect in the effect log and the payoff) and check it against the edit plan;
   - **fixed features:** frame 0 and the last frame show the same shot at the same zoom (compare them side by side); the opening zoom-out and woosh start at 0.0 s; the riser peaks within 0.05 s of the hook's last word; the closing zoom-in and woosh end the clip; no other riser is used; every arrow has its ding;
   - **reference match:** cuts/s within ±25% of the reference, same hook pattern, same caption and headline style, SFX count ≤ the reference's.
   - Fix and re-render anything that fails.
