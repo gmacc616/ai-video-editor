@@ -13,7 +13,7 @@ Prompt caching is **prefix caching**. The cache key is the exact sequence of tok
 
 1. **Order matters more than anything.** Stable content must come *first*; volatile content must come *last*. One changed byte early in the prompt invalidates the cache for everything after it.
 2. **The breakpoint marks the end of the reusable region.** You place `cache_control: {type: "ephemeral"}` on the *last* stable block; everything before it (including content with no breakpoint of its own) becomes cacheable as the prefix.
-3. **Minimum cacheable length applies.** A prefix must clear a model-specific token minimum (commonly ~1024 tokens; smaller for some models) or it won't cache at all. Don't try to cache a tiny system string.
+3. **Minimum cacheable length applies.** A prefix must clear a model-specific token minimum (512 tokens on Opus 5.6, Sonnet 5.6 and Haiku 5.5; 1024-4096 on older models) or it won't cache at all. Don't try to cache a tiny system string.
 4. **Caches are short-lived.** Default TTL is ~5 minutes, refreshed on each hit; a longer (~1 hour) TTL is available via the extended option. Caching helps workloads that re-hit within the window — chat sessions, agent loops, batch jobs over a shared preamble.
 
 ## When this runs
@@ -68,7 +68,7 @@ A healthy pattern: call 1 shows high `cache_creation`, calls 2..N show high `cac
 - [ ] Stable content (tools, system, docs) is ordered **first**; volatile content is **last**.
 - [ ] `tools` definitions and order are byte-stable across calls.
 - [ ] No timestamps / IDs / random values live inside the cached prefix.
-- [ ] The cached prefix clears the model's minimum token length (~1024).
+- [ ] The cached prefix clears the model's minimum token length (512 on current models, up to 4096 on older ones).
 - [ ] `cache_control` sits on the **last block of the stable prefix** (plus extra breakpoints for layers that change at different rates).
 - [ ] For growing chats, the breakpoint advances to the end of the latest stable turn.
 - [ ] `cache_read_input_tokens` is non-zero and rising on repeat calls (verified, not assumed).

@@ -26,8 +26,8 @@ import anthropic
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-sonnet-4-5",  # confirm the current model id
-    max_tokens=1024,
+    model="claude-sonnet-5-6",  # confirm the current model id
+    max_tokens=16000,  # thinking counts toward this
     # 1) TOOLS — first in cache order. Breakpoint after the last tool caches them all.
     tools=[
         {
@@ -68,8 +68,8 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-sonnet-4-5", // confirm current model id
-  max_tokens: 1024,
+  model: "claude-sonnet-5-6", // confirm current model id
+  max_tokens: 16000, // thinking counts toward this
   tools: [
     {
       name: "get_weather",
@@ -101,8 +101,8 @@ const { cache_creation_input_tokens, cache_read_input_tokens, input_tokens } =
 
 ```jsonc
 {
-  "model": "claude-sonnet-4-5",
-  "max_tokens": 1024,
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 16000,
   "tools": [
     { "name": "get_weather", "description": "...", "input_schema": { /* ... */ },
       "cache_control": { "type": "ephemeral" } }
