@@ -155,6 +155,10 @@ FreeLLMAPI starts with every session (log /root/freellmapi.log, address and key 
 manager, free models are the workers: delegate cheap jobs with yt-automation-vault-private/tools/worker/ask.py, check
 every result, and reject weak ones with --revise. Rules: "Manager and workers" in yt-automation-vault-private/CLAUDE.md.
 
+# Animation studio (3D city, 20 animated 2D characters)
+For any animation story, 2D character or 3D city task: read /home/user/yt-automation-vault-private/animation-studio/story/README.md
+first and work in that studio. Setup there: story/setup.sh.
+
 NOTE
 # The user's global working rules from the PC (synced by cloud/sync.sh).
 [ -f "$ROOT/cloud/global-claude.md" ] && cat "$ROOT/cloud/global-claude.md" >> "$HOME/.claude/CLAUDE.md"
